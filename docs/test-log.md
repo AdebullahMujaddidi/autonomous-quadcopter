@@ -14,7 +14,7 @@
 
 The user supplied December 5, 2026 as the corrected filename date for logs whose filename clocks showed 1980. This is a filename label, not a verified device timestamp; original bytes were not modified. The source files are retained privately under their original names. Public results use relative elapsed time; no geographic positions, device identifiers, full messages or raw logs are included. The December 11 telemetry log is not used for performance claims.
 
-The team worked with both Orange Pi and Raspberry Pi during development (participant confirmation). The exact models, tested interfaces and which computer ran the final AI-assisted assessment are not confirmed; this is not evidence of both computers being flight tested.
+Participant confirmation identifies Raspberry Pi as the companion computer used for the final AI-assisted landing. Orange Pi was also used in related mission development outside the course scope. Exact board models and interfaces are not documented. The Raspberry Pi identification is participant-reported, not independently established by the flight-log extract.
 
 ## Other records
 
