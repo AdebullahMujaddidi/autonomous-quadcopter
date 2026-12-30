@@ -4,6 +4,10 @@ A team-built ArduPilot quadcopter that completed an autonomous waypoint mission 
 
 **Complete | Bench tested and flight tested | EECS 195**
 
+<img src="assets/completed-quadcopter.jpg" alt="Assembled quadcopter with numbered motor arms, GPS mast and RadioMaster transmitter" width="800">
+
+*Assembled aircraft with numbered motor arms, navigation module and radio controller.* [Build photographs and integration details](docs/gallery.md)
+
 ## Results
 
 The team completed both flight assessments. I installed the flight-controller firmware, worked on hardware integration and radio troubleshooting, and wrote the Raspberry Pi files used for AI-assisted takeoff and landing.
@@ -20,10 +24,6 @@ The team completed both flight assessments. I installed the flight-controller fi
 ![Flight command timeline extracted from the original DataFlash recording](results/mission-timeline.png)
 
 The first attempt ended with a forced disarm. The second proceeded through the return-to-launch command and disarmed without the forced flag. Command announcements do not by themselves establish waypoint accuracy, landing position or flight duration. The successful assessment result is separately reported by the student.
-
-<img src="assets/assembly.jpg" alt="Four-motor quadcopter during hardware integration, with propellers removed" width="440">
-
-*The actual course prototype during assembly. The flight controller, radio receiver, motors and navigation hardware were integrated and tested by the team.*
 
 ## System
 
