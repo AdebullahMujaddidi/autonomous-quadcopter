@@ -1,0 +1,21 @@
+# Raw flight logs and local configuration
+*.bin
+*.tlog
+*.rlog
+*.log
+*.param
+*.params
+*.waypoints
+*.kml
+*.kmz
+*.gpx
+*.env
+.env*
+*.pem
+*.key
+private/
+raw/
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
