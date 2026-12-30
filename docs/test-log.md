@@ -14,6 +14,8 @@
 
 The user supplied December 5, 2026 as the corrected filename date for logs whose filename clocks showed 1980. This is a filename label, not a verified device timestamp; original bytes were not modified. The source files are retained privately under their original names. Public results use relative elapsed time; no geographic positions, device identifiers, full messages or raw logs are included. The December 11 telemetry log is not used for performance claims.
 
+The team worked with both Orange Pi and Raspberry Pi during development (participant confirmation). The exact models, tested interfaces and which computer ran the final AI-assisted assessment are not confirmed; this is not evidence of both computers being flight tested.
+
 ## Other records
 
 The recording labeled 2026-12-05_13-47-54.bin contains four complete armed intervals (47.20, 6.00, 78.20 and 51.80 seconds); these are not independently established as flights. The recordings labeled 2026-12-05_13-53-20.bin and 2026-12-05_13-54-43.bin contain no ARM transitions. They are excluded from the chart.

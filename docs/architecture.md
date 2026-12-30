@@ -1,6 +1,6 @@
 # System architecture
 
-The team integrated a Quad X airframe, a Matek flight controller, four motors with ESCs, GPS/compass, a 2.4 GHz control link and a Raspberry Pi. The control link sends receiver input to the flight controller; ArduCopter manages flight modes and actuator outputs. Mission Planner was used for setup and telemetry. The team used a Raspberry Pi for AI-assisted takeoff and landing. The exact algorithm, interfaces, dependencies and code are not included here.
+The team integrated a Quad X airframe, a Matek flight controller, four motors with ESCs, GPS/compass, and a 2.4 GHz control link. The team worked with Orange Pi and Raspberry Pi during development. The control link sends receiver input to the flight controller; ArduCopter manages flight modes and actuator outputs. Mission Planner was used for setup and telemetry. The team completed AI-assisted takeoff and landing. The exact companion computer used for that assessment, board models, algorithm, interfaces, dependencies and code are not established here.
 
 ## Retained evidence
 

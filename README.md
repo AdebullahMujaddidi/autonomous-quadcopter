@@ -10,7 +10,7 @@ A team-built ArduPilot quadcopter that completed an autonomous waypoint mission 
 
 ## Results
 
-**My role:** I assembled and integrated the aircraft with the team, installed and configured ArduPilot firmware, and worked through receiver, UART, calibration and pre-arm issues.
+**My role:** I assembled and integrated the aircraft with the team, installed and configured ArduPilot firmware, and worked through receiver, UART, calibration and pre-arm issues. Our team worked with both Orange Pi and Raspberry Pi during development.
 
 | Result | Evidence |
 |---|---|
@@ -32,7 +32,7 @@ flowchart LR
     TX["RadioMaster Pocket"] -->|"2.4 GHz ELRS"| RX["EP2 receiver"]
     RX -->|"CRSF / UART"| FC["Matek flight controller / ArduCopter"]
     GPS["GPS + compass"] --> FC
-    PI["Raspberry Pi / AI-assisted flight software"] -. "Flight command interface" .-> FC
+    SBC["Orange Pi / Raspberry Pi (development)"] -. "Final interface unconfirmed" .-> FC
     GCS["Mission Planner"] <-->|"Telemetry / configuration"| FC
     FC --> ESC["ESCs"]
     ESC --> M["4 motors"]
@@ -44,7 +44,7 @@ flowchart LR
 | RadioMaster Pocket + Happymodel EP2 | 2.4 GHz radio control; CRSF serial connection |
 | GPS and compass | Navigation / heading |
 | Four motors and ESCs | Quad X actuation |
-| Raspberry Pi | Hosts the AI-assisted takeoff and landing software |
+| Orange Pi and Raspberry Pi | Companion computers worked with during development; final flight configuration unconfirmed |
 | Mission Planner | Ground configuration and telemetry |
 
 ## Inspect the results
@@ -61,7 +61,7 @@ The script reads the sanitized event file, checks the sequence and regenerates t
 
 ## What broke and how I approached it
 
-The flight controller reported missing RC input, compass health/variance, battery voltage, GPS and logging warnings during bring-up. I checked the receiver power, UART wiring, telemetry and radio channel response, then worked through configuration and calibration with the team. The motor test and accelerometer calibration succeeded during development. The later log contains actual arming and AUTO command events. See the [debug record](docs/troubleshooting.md).
+During bring-up, the flight controller reported `PreArm: RC not found` even while radio telemetry was present and the channel bars showed no input. Compass health/variance, battery voltage, GPS and logging warnings also appeared. I checked the receiver power, UART wiring, telemetry and radio channel response, then worked through configuration and calibration with the team. The motor test and accelerometer calibration succeeded during development. The later log contains actual arming and AUTO command events, but does not identify which change resolved the earlier arming issue. See the [debug record](docs/troubleshooting.md).
 
 ## Next steps
 
@@ -71,7 +71,7 @@ The flight controller reported missing RC input, compass health/variance, batter
 
 ## Limitations
 
-The 28.07 s interval is armed time, not airborne time. The log records commands, not waypoint accuracy or landing position; course mission completion is a separate team outcome. The exact hardware variant, Raspberry Pi model, AI implementation, final wiring and parameters, and definitive fixes for the early warnings are not documented here. This is an engineering record, not a flight-ready firmware distribution.
+The 28.07 s interval is armed time, not airborne time. The log records commands, not waypoint accuracy or landing position; course mission completion is a separate team outcome. The exact controller variant, Orange Pi and Raspberry Pi models, which computer ran the final AI-assisted flight, final wiring and parameters, and definitive fixes for the early warnings are not documented here. This is an engineering record, not a flight-ready firmware distribution.
 
 ## Credits
 
