@@ -9,6 +9,6 @@
 | FPV black/static video | Checked camera power/LED and video symptoms | Final cause and resolution not retained |
 | Motor and accelerometer tests | Used Mission Planner during setup | Reported successful |
 
-One log shows a forced disarm during the first AUTO attempt and a non-forced disarm after the next attempt reached its return-to-launch command. The log does not establish the cause of the first interruption. The team subsequently completed the course assessments, according to my report.
+One log shows a forced disarm during the first AUTO attempt and a non-forced disarm after the next attempt reached its return-to-launch command. The log does not establish the cause of the first interruption. The team subsequently completed the flight assessments.
 
 A future revision should capture the actual error, the change made, the retest result and the configuration revision for each incident. Avoid filling a missing fix with an assumed explanation.

@@ -10,6 +10,6 @@ The receiver shown is the EP2 used during bench integration. The four leads are 
 | Receiver → flight controller | CRSF over UART | Earlier troubleshooting checked TX/RX and receiver power; final pin map unavailable |
 | GPS/compass → flight controller | Navigation module and heading sensor | Final port assignment unavailable |
 | Flight controller → ESCs/motors | Four motor outputs, Quad X | Motor test reported successful |
-| Raspberry Pi → flight system | AI-assisted takeoff/landing contribution | Protocol and final wiring not retained |
+| Raspberry Pi → flight system | Team AI-assisted takeoff and landing | Protocol and final wiring not retained |
 
 Before reusing the setup, consult the correct manufacturer's pinout for each actual board and confirm supply voltage and signal levels. No configuration files or unverified wiring diagrams are included.

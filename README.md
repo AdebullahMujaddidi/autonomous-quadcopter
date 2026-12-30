@@ -1,6 +1,6 @@
 # Autonomous Quadcopter
 
-A team-built ArduPilot quadcopter that completed an autonomous waypoint mission and a Raspberry Pi–based AI-assisted takeoff and landing assessment at UC Irvine.
+A team-built ArduPilot quadcopter that completed an autonomous waypoint mission and AI-assisted takeoff and landing assessments at UC Irvine.
 
 **Complete | Bench tested and flight tested | EECS 195**
 
@@ -10,12 +10,12 @@ A team-built ArduPilot quadcopter that completed an autonomous waypoint mission 
 
 ## Results
 
-The team completed both flight assessments. I installed the flight-controller firmware, worked on hardware integration and radio troubleshooting, and wrote the Raspberry Pi files used for AI-assisted takeoff and landing.
+**My role:** I assembled and integrated the aircraft with the team, installed and configured ArduPilot firmware, and worked through receiver, UART, calibration and pre-arm issues.
 
 | Result | Evidence |
 |---|---|
-| Autonomous waypoint assessment | A− (student-reported grade) |
-| AI-assisted takeoff and landing assessment | A (student-reported grade) |
+| Autonomous waypoint mission | Completed |
+| AI-assisted takeoff and landing | Completed |
 | Logged AUTO attempts in one recording | 2 |
 | Second attempt: armed duration | 28.07 s (not airborne duration) |
 | Second attempt: command sequence | Takeoff → 3 waypoint commands → return-to-launch |
@@ -23,7 +23,7 @@ The team completed both flight assessments. I installed the flight-controller fi
 
 ![Flight command timeline extracted from the original DataFlash recording](results/mission-timeline.png)
 
-The first attempt ended with a forced disarm. The second proceeded through the return-to-launch command and disarmed without the forced flag. Command announcements do not by themselves establish waypoint accuracy, landing position or flight duration. The successful assessment result is separately reported by the student.
+The first attempt ended with a forced disarm. The second proceeded through the return-to-launch command and disarmed without the forced flag.
 
 ## System
 
@@ -32,7 +32,7 @@ flowchart LR
     TX["RadioMaster Pocket"] -->|"2.4 GHz ELRS"| RX["EP2 receiver"]
     RX -->|"CRSF / UART"| FC["Matek flight controller / ArduCopter"]
     GPS["GPS + compass"] --> FC
-    PI["Raspberry Pi / AI-assisted flight software"] -. "Flight command interface (details unavailable)" .-> FC
+    PI["Raspberry Pi / AI-assisted flight software"] -. "Flight command interface" .-> FC
     GCS["Mission Planner"] <-->|"Telemetry / configuration"| FC
     FC --> ESC["ESCs"]
     ESC --> M["4 motors"]
@@ -46,8 +46,6 @@ flowchart LR
 | Four motors and ESCs | Quad X actuation |
 | Raspberry Pi | Hosts the AI-assisted takeoff and landing software |
 | Mission Planner | Ground configuration and telemetry |
-
-The exact physical controller variant, Raspberry Pi model, AI implementation and final parameter set are not preserved here. This is an engineering record, not a flight-ready firmware distribution.
 
 ## Inspect the results
 
@@ -63,16 +61,20 @@ The script reads the sanitized event file, checks the sequence and regenerates t
 
 ## What broke and how I approached it
 
-The flight controller reported missing RC input, compass health/variance, battery voltage, GPS and logging warnings during bring-up. I checked the receiver power, UART wiring, telemetry and radio channel response, then worked through configuration and calibration with the team. The motor test and accelerometer calibration succeeded during development. The later log contains actual arming and AUTO command events; the exact change that resolved each early warning was not retained. See the [debug record](docs/troubleshooting.md).
+The flight controller reported missing RC input, compass health/variance, battery voltage, GPS and logging warnings during bring-up. I checked the receiver power, UART wiring, telemetry and radio channel response, then worked through configuration and calibration with the team. The motor test and accelerometer calibration succeeded during development. The later log contains actual arming and AUTO command events. See the [debug record](docs/troubleshooting.md).
 
 ## Next steps
 
-- Recover my original Raspberry Pi files and document the interfaces and AI method.
+- Document the team’s companion-computer interfaces and AI method when the relevant project records are available.
 - Record waypoint position error and landing accuracy with a defined reference; do not infer either from command announcements.
 - Export a sanitized final parameter set and retain versioned wiring records.
 
+## Limitations
+
+The 28.07 s interval is armed time, not airborne time. The log records commands, not waypoint accuracy or landing position; course mission completion is a separate team outcome. The exact hardware variant, Raspberry Pi model, AI implementation, final wiring and parameters, and definitive fixes for the early warnings are not documented here. This is an engineering record, not a flight-ready firmware distribution.
+
 ## Credits
 
-EECS 195 is a UC Irvine team course project. The team assembled, integrated and flight-tested the aircraft. My contribution is described above; no claim is made that I wrote ArduPilot or independently developed the whole vehicle. ArduPilot and Mission Planner are third-party software. The approved photographs and sanitized results are included with permission. Graded solutions, raw flight logs and unrecovered Raspberry Pi code are not distributed.
+EECS 195 is a UC Irvine team course project. The team assembled, integrated and flight-tested the aircraft. My contribution is described above; no claim is made that I wrote ArduPilot or independently developed the whole vehicle. ArduPilot and Mission Planner are third-party software. The approved photographs and sanitized results are included with permission. Graded solutions, raw flight logs and the team’s companion-computer software are not distributed.
 
-The analysis script processes a sanitized extract of the flight recording. Original flight software and graded submissions are not included.
+AI assisted with the offline flight-log visualization, tests and portfolio documentation. These tools analyze a sanitized recording extract; they do not control the aircraft.

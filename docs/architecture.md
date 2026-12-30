@@ -1,13 +1,13 @@
 # System architecture
 
-The team integrated a Quad X airframe, a Matek flight controller, four motors with ESCs, GPS/compass, a 2.4 GHz control link and a Raspberry Pi. The control link sends receiver input to the flight controller; ArduCopter manages flight modes and actuator outputs. Mission Planner was used for setup and telemetry. My original Raspberry Pi files supported AI-assisted takeoff and landing. Their exact algorithm, interfaces, dependencies and code are unavailable for reproduction.
+The team integrated a Quad X airframe, a Matek flight controller, four motors with ESCs, GPS/compass, a 2.4 GHz control link and a Raspberry Pi. The control link sends receiver input to the flight controller; ArduCopter manages flight modes and actuator outputs. Mission Planner was used for setup and telemetry. The team used a Raspberry Pi for AI-assisted takeoff and landing. The exact algorithm, interfaces, dependencies and code are not included here.
 
 ## Retained evidence
 
 - Earlier development records identify ArduCopter V4.7.1 and a MatekF405-TE firmware target; the available later DataFlash files identify V4.7.2 and the same firmware target.
 - The earlier physical-board identification was F405-WMO, which conflicts with the target name. Verify the board marking before choosing any firmware.
 - Earlier serial troubleshooting used ELRS 4.1.0 and CRSF/UART. The exact final parameter configuration is unavailable.
-- The course outcome was team-tested; I flashed the controller, wrote the Pi files and contributed to integration and troubleshooting.
+- The course outcome was team-tested; I flashed the controller and contributed to integration and troubleshooting.
 
 ## Setup record
 
