@@ -10,7 +10,7 @@ A team-built ArduPilot quadcopter that completed an autonomous waypoint mission 
 
 ## Results
 
-**My role:** I assembled and integrated the aircraft with the team, installed and configured ArduPilot firmware, and worked through receiver, UART, calibration and pre-arm issues. Our team worked with both Orange Pi and Raspberry Pi during development.
+**My role:** I assembled and integrated the aircraft with the team, installed and configured ArduPilot firmware, and worked through receiver, UART, calibration and pre-arm issues. The team used Raspberry Pi for the final AI-assisted landing. Orange Pi was also used in related mission development outside the course scope.
 
 | Result | Evidence |
 |---|---|
@@ -32,7 +32,7 @@ flowchart LR
     TX["RadioMaster Pocket"] -->|"2.4 GHz ELRS"| RX["EP2 receiver"]
     RX -->|"CRSF / UART"| FC["Matek flight controller / ArduCopter"]
     GPS["GPS + compass"] --> FC
-    SBC["Orange Pi / Raspberry Pi (development)"] -. "Final interface unconfirmed" .-> FC
+    SBC["Raspberry Pi / AI-assisted landing"] -. "Interface not documented" .-> FC
     GCS["Mission Planner"] <-->|"Telemetry / configuration"| FC
     FC --> ESC["ESCs"]
     ESC --> M["4 motors"]
@@ -44,7 +44,7 @@ flowchart LR
 | RadioMaster Pocket + Happymodel EP2 | 2.4 GHz radio control; CRSF serial connection |
 | GPS and compass | Navigation / heading |
 | Four motors and ESCs | Quad X actuation |
-| Orange Pi and Raspberry Pi | Companion computers worked with during development; final flight configuration unconfirmed |
+| Raspberry Pi | Companion computer used for the final AI-assisted landing |
 | Mission Planner | Ground configuration and telemetry |
 
 ## Inspect the results
@@ -71,7 +71,7 @@ During bring-up, the flight controller reported `PreArm: RC not found` even whil
 
 ## Limitations
 
-The 28.07 s interval is armed time, not airborne time. The log records commands, not waypoint accuracy or landing position; course mission completion is a separate team outcome. The exact controller variant, Orange Pi and Raspberry Pi models, which computer ran the final AI-assisted flight, final wiring and parameters, and definitive fixes for the early warnings are not documented here. This is an engineering record, not a flight-ready firmware distribution.
+The 28.07 s interval is armed time, not airborne time. The log records commands, not waypoint accuracy or landing position; course mission completion is a separate team outcome. The exact controller variant, Raspberry Pi model, companion-computer interface, final wiring and parameters, and definitive fixes for the early warnings are not documented here. This is an engineering record, not a flight-ready firmware distribution.
 
 ## Credits
 
