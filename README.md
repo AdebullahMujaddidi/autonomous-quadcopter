@@ -76,5 +76,3 @@ The 28.07 s interval is armed time, not airborne time. The log records commands,
 ## Credits
 
 EECS 195 is a UC Irvine team course project. The team assembled, integrated and flight-tested the aircraft. My contribution is described above; no claim is made that I wrote ArduPilot or independently developed the whole vehicle. ArduPilot and Mission Planner are third-party software. The approved photographs and sanitized results are included with permission. Graded solutions, raw flight logs and the team’s companion-computer software are not distributed.
-
-AI assisted with the offline flight-log visualization, tests and portfolio documentation. These tools analyze a sanitized recording extract; they do not control the aircraft.
